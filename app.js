@@ -32,6 +32,8 @@ const additions = {
     cosmic_short: "POS-системы для ресторанов",
     consult_short: "Сайт образовательного консалтинга",
     cargo_short: "Логистика из Китая в Кыргызстан",
+    airflow_short: "Экран iPhone и презентации на Windows",
+    ershkoff_short: "Интернет-магазин чехлов для iPhone",
     cargo_cover: "От идеи до доставки",
     lab_title: "От бланка<br> к результату.",
     lab_intro:
@@ -151,6 +153,8 @@ const additions = {
     cosmic_short: "Restaurant POS systems",
     consult_short: "Education consulting website",
     cargo_short: "China–Kyrgyzstan logistics",
+    airflow_short: "iPhone screen mirroring & slides on Windows",
+    ershkoff_short: "Online shop for iPhone cases",
     cargo_cover: "From an idea to delivery",
     lab_title: "From paper<br> to results.",
     lab_intro:
@@ -270,6 +274,8 @@ const additions = {
     cosmic_short: "Ресторандар үчүн POS-системалар",
     consult_short: "Билим берүү консалтингинин сайты",
     cargo_short: "Кытайдан Кыргызстанга логистика",
+    airflow_short: "Windows үчүн iPhone экраны жана презентация",
+    ershkoff_short: "iPhone каптарынын онлайн-дүкөнү",
     cargo_cover: "Идеядан жеткирүүгө чейин",
     lab_title: "Кагаздан<br> жыйынтыкка.",
     lab_intro:
@@ -359,19 +365,19 @@ const additions = {
   },
 };
 Object.assign(additions.en, {
-  reel_note: "Five projects. Built to be used.",
+  reel_note: "Seven projects. Built to be used.",
   reel_pause: "Pause gallery",
   reel_resume: "Resume gallery",
   choose_language: "Choose language",
 });
 Object.assign(additions.ru, {
-  reel_note: "Пять проектов. Для реальных задач.",
+  reel_note: "Семь проектов. Для реальных задач.",
   reel_pause: "Пауза галереи",
   reel_resume: "Продолжить галерею",
   choose_language: "Выбрать язык",
 });
 Object.assign(additions.ky, {
-  reel_note: "Чыныгы маселелер үчүн беш долбоор.",
+  reel_note: "Чыныгы маселелер үчүн жети долбоор.",
   reel_pause: "Галереяны токтотуу",
   reel_resume: "Галереяны улантуу",
   choose_language: "Тил тандоо",

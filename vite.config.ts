@@ -55,7 +55,7 @@ function portfolioRuntime(): Plugin {
       }
     },
     closeBundle() {
-      for (const item of ["assets/favicon.svg", "assets/fonts", "assets/icons"]) {
+      for (const item of ["assets/favicon.svg", "assets/fonts", "assets/icons", "assets/videos"]) {
         if (existsSync(item)) {
           cpSync(resolve(item), resolve("dist", item), { recursive: true });
         }

@@ -5,7 +5,9 @@ const images=[
  {id:'exam'},
  {id:'cosmic'},
  {id:'consult'},
- {id:'cargo'}
+ {id:'cargo'},
+ {id:'airflow'},
+ {id:'ershkoff'}
 ];
 export default function CurvedGallery(){
  const root=useRef<HTMLDivElement>(null);const controller=useRef<ReturnType<PortfolioRuntime['mountGallery']>|null>(null);

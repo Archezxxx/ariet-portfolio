@@ -1,4 +1,11 @@
-export type ProjectId = "ocr" | "exam" | "cosmic" | "consult" | "cargo";
+export type ProjectId =
+  | "ocr"
+  | "exam"
+  | "cosmic"
+  | "consult"
+  | "cargo"
+  | "airflow"
+  | "ershkoff";
 export type Lang = "en" | "ru" | "ky";
 
 export interface ProjectStep {
@@ -45,6 +52,8 @@ export const PROJECT_ORDER: ProjectId[] = [
   "cosmic",
   "consult",
   "cargo",
+  "airflow",
+  "ershkoff",
 ];
 
 export const PROJECTS: Record<ProjectId, ProjectDefinition> = {
@@ -1017,6 +1026,391 @@ export const PROJECTS: Record<ProjectId, ProjectDefinition> = {
           "~1 жылдык реалдуу операциялык тажрыйба",
           "Логистика жана кардарлар менен иштөө көндүмү",
         ],
+      },
+    },
+  },
+
+  airflow: {
+    id: "airflow",
+    number: "06",
+    title: "AirFlow",
+    accent: "#38bdf8",
+    stack: [
+      "C# / .NET 8",
+      "WPF (Windows 10/11)",
+      "UxPlay (AirPlay)",
+      "mDNS / Bonjour",
+      "OpenXML / PDFium",
+      "HTTP Web Remote",
+    ],
+    ctaHref: "https://github.com/Archezxxx/AirFlow",
+    ctaExternal: true,
+    locales: {
+      en: {
+        category: "Open Source · Windows Desktop & AirPlay",
+        tagline:
+          "Open-source Windows 10/11 app for mirroring an iPhone screen over AirPlay, building slide decks, and controlling presentations from your phone.",
+        facts: [
+          { label: "Platform", value: "Windows 10 / 11 x64" },
+          { label: "License", value: "GPL-3.0 Open Source" },
+          { label: "Receiver", value: "AirPlay (UxPlay)" },
+          { label: "Release", value: "v0.3.0 Portable" },
+        ],
+        overviewTitle: "Problem & Context",
+        overview: [
+          "Demonstrating an iPhone screen on a Windows PC during live talks, product demos, or classes usually requires paid proprietary receivers or clunky cables. Presenters also end up juggling separate slide tools and remote clickers.",
+          "AirFlow solves both in one open-source desktop application: plug-free AirPlay screen mirroring from iPhone to Windows alongside a built-in presentation editor, player, and local iPhone web remote.",
+        ],
+        solutionTitle: "Architecture & Engineering",
+        solution: [
+          "Built on .NET 8 and WPF, AirFlow embeds a verified Windows UxPlay receiver bundle (GStreamer/Qt) with automatic private-network firewall rules and mDNS discovery—no Python or MSYS2 required for end users.",
+          "Alongside the live AirPlay window, AirFlow includes a full slide studio (up to 500 slides, 16 starter decks, 24 templates, PPTX/PDF/Markdown import, and PPTX export) plus a local HTTP remote server with QR codes and Apple Shortcuts support.",
+        ],
+        pipelineTitle: "Core Capabilities",
+        pipeline: [
+          {
+            title: "Native iPhone AirPlay",
+            desc: "Select AirFlow in iOS Control Center → Screen Mirroring with zero iPhone app installation.",
+          },
+          {
+            title: "Built-in Slide Studio",
+            desc: "16 ready decks, 24 slide templates, speaker notes, 60-step undo/redo, and autosave drafts.",
+          },
+          {
+            title: "Multi-Format Import & Export",
+            desc: "Import PPTX, PDF, images, TXT, and Markdown into .airflowpres projects or export flat PPTX.",
+          },
+          {
+            title: "iPhone Web & Action Button Remote",
+            desc: "Local HTTP remote with QR pairing and URL endpoints for Apple Shortcuts and Action Button.",
+          },
+        ],
+        challengesTitle: "Engineering Challenges",
+        challenges: [
+          {
+            problem: "Zero-setup AirPlay receiver distribution on Windows",
+            fix: "Automated SHA-256 verified UxPlay 2.0.0.1736 bundling in Build-Portable.ps1 with one-click private-network firewall setup.",
+          },
+          {
+            problem: "Controlling slides without interrupting live screen mirroring",
+            fix: "Ran an independent local HTTP remote server and windowed player alongside the active AirPlay receiver.",
+          },
+        ],
+        deliverablesTitle: "Key Outcomes",
+        deliverables: [
+          "Open-source release v0.3.0 on GitHub (Archezxxx/AirFlow)",
+          "Portable Windows x64 package with bundled UxPlay engine",
+          "Automated smoke test suites across receiver, editor, export, and remote",
+        ],
+        ctaLabel: "View on GitHub",
+      },
+      ru: {
+        category: "Open Source · Windows-приложение и AirPlay",
+        tagline:
+          "Открытое приложение для Windows 10/11: принимает трансляцию экрана iPhone по AirPlay, собирает презентации и управляет показом со смартфона.",
+        facts: [
+          { label: "Платформа", value: "Windows 10 / 11 x64" },
+          { label: "Лицензия", value: "GPL-3.0 Open Source" },
+          { label: "Приёмник", value: "AirPlay (UxPlay)" },
+          { label: "Релиз", value: "v0.3.0 Portable" },
+        ],
+        overviewTitle: "Проблема и контекст",
+        overview: [
+          "Чтобы показать экран iPhone на компьютере с Windows во время выступления, урока или демо продукта, обычно приходится покупать платные AirPlay-приёмники или использовать неудобные провода.",
+          "AirFlow объединяет всё в одном открытом приложении: беспроводной приём экрана iPhone без установки программ на телефон, встроенный редактор слайдов и локальный веб-пульт.",
+        ],
+        solutionTitle: "Архитектура и реализация",
+        solution: [
+          "Приложение написано на .NET 8 и WPF и включает проверенный пакет приёмника UxPlay (GStreamer/Qt) с автоматической настройкой правила брандмауэра для частной сети — пользователю не нужны Python или MSYS2.",
+          "Вместе с окном трансляции работает редактор и плеер презентаций (до 500 слайдов, 16 готовых структур, 24 шаблона, импорт PPTX/PDF/Markdown, экспорт в PPTX) и локальный HTTP-пульт с QR-кодами для Apple «Команды» и Action Button.",
+        ],
+        pipelineTitle: "Ключевые модули",
+        pipeline: [
+          {
+            title: "Приём экрана iPhone",
+            desc: "Выбор AirFlow в Пункте управления iPhone («Повтор экрана») без установки приложений на iOS.",
+          },
+          {
+            title: "Редактор презентаций",
+            desc: "16 готовых презентаций, 24 шаблона, заметки докладчика, 60 шагов истории и автосохранение.",
+          },
+          {
+            title: "Импорт и экспорт",
+            desc: "Импорт PPTX, PDF, изображений, TXT и Markdown, сохранение в .airflowpres и экспорт в PPTX.",
+          },
+          {
+            title: "Пульт с iPhone и Apple «Команды»",
+            desc: "Локальный веб-пульт и готовые HTTP-ссылки с QR-кодами для Action Button.",
+          },
+        ],
+        challengesTitle: "Инженерные задачи",
+        challenges: [
+          {
+            problem: "Простая поставка UxPlay на Windows без ручной сборки",
+            fix: "Написали Build-Portable.ps1 с проверкой SHA-256 релиза UxPlay 2.0.0.1736 и кнопкой настройки доступа в частной сети.",
+          },
+          {
+            problem: "Управление слайдами без прерывания трансляции iPhone",
+            fix: "Вынесли локальный HTTP-сервер пульта и оконный плеер независимо от процесса приёма AirPlay.",
+          },
+        ],
+        deliverablesTitle: "Результаты",
+        deliverables: [
+          "Открытый релиз v0.3.0 на GitHub (Archezxxx/AirFlow)",
+          "Портативная сборка для Windows x64 со встроенным движком UxPlay",
+          "Набор smoke-тестов для приёмника, редактора, экспорта и пульта",
+        ],
+        ctaLabel: "Открыть на GitHub",
+      },
+      ky: {
+        category: "Open Source · Windows тиркеме жана AirPlay",
+        tagline:
+          "Windows 10/11 компьютерине iPhone экранын AirPlay аркылуу көрсөтүү, презентация түзүү жана телефондон башкаруу үчүн ачык коддуу тиркеме.",
+        facts: [
+          { label: "Платформа", value: "Windows 10 / 11 x64" },
+          { label: "Лицензия", value: "GPL-3.0 Open Source" },
+          { label: "Кабыл алуу", value: "AirPlay (UxPlay)" },
+          { label: "Версия", value: "v0.3.0 Portable" },
+        ],
+        overviewTitle: "Маселе жана контекст",
+        overview: [
+          "Windows компьютеринде iPhone экранын зымсыз көрсөтүү үчүн көбүнчө акы төлөнүүчү программалар керек болот.",
+          "AirFlow муну ачык коддуу бир тиркемеде чечет: iPhone экранын кабыл алуу, слайд редактору жана локалдык пульт.",
+        ],
+        solutionTitle: "Архитектура жана чечим",
+        solution: [
+          ".NET 8 жана WPF негизинде курулуп, ичинде даяр UxPlay кабыл алгычы камтылган. Колдонуучуга кошумча Python же MSYS2 орнотуунун кереги жок.",
+          "Трансляция менен катар 500 слайдга чейин редактор (PPTX/PDF/Markdown импорт) жана QR-коддуу HTTP пульт иштейт.",
+        ],
+        pipelineTitle: "Негизги мүмкүнчүлүктөр",
+        pipeline: [
+          {
+            title: "iPhone AirPlay кабыл алуу",
+            desc: "iPhone'дун «Повтор экрана» менюсунан түз туташуу.",
+          },
+          {
+            title: "Слайд редактору",
+            desc: "16 даяр презентация, 24 шаблон жана автосактоо.",
+          },
+          {
+            title: "Импорт жана экспорт",
+            desc: "PPTX, PDF, сүрөттөр, TXT жана Markdown колдоосу.",
+          },
+          {
+            title: "iPhone веб-пульту",
+            desc: "Apple Shortcuts жана Action Button үчүн локалдык HTTP буйруктар.",
+          },
+        ],
+        challengesTitle: "Техникалык чечимдер",
+        challenges: [
+          {
+            problem: "Windows'ко UxPlay'ди даяр пакет менен жеткирүү",
+            fix: "Build-Portable.ps1 аркылуу SHA-256 текшерүүсү менен автоматтык жыйноо жасалды.",
+          },
+          {
+            problem: "Трансляцияны үзбөстөн слайд башкаруу",
+            fix: "Локалдык HTTP пульт сервери өзүнчө иштейт.",
+          },
+        ],
+        deliverablesTitle: "Жыйынтыктар",
+        deliverables: [
+          "GitHub'дагы ачык релиз v0.3.0 (Archezxxx/AirFlow)",
+          "Windows x64 үчүн даяр портативдик топтом",
+          "Негизги модулдар үчүн автоматтык тесттер",
+        ],
+        ctaLabel: "GitHub'да ачуу",
+      },
+    },
+  },
+
+  ershkoff: {
+    id: "ershkoff",
+    number: "07",
+    title: "Ershkoff",
+    accent: "#fb7185",
+    stack: [
+      "E-Commerce Storefront",
+      "Product Catalog",
+      "Cart & Checkout Flow",
+      "Mobile-First UI",
+      "Production Deployment",
+    ],
+    ctaHref: "https://ershkoff.ru",
+    ctaExternal: true,
+    locales: {
+      en: {
+        category: "E-Commerce · Mobile Accessories",
+        tagline:
+          "Online storefront for selling iPhone cases with model filtering, visual product cards, and streamlined mobile checkout at ershkoff.ru.",
+        facts: [
+          { label: "Storefront", value: "ershkoff.ru" },
+          { label: "Category", value: "iPhone Cases" },
+          { label: "Focus", value: "Mobile Shopping" },
+          { label: "Status", value: "Live in Production" },
+        ],
+        overviewTitle: "Problem & Context",
+        overview: [
+          "Shoppers buying phone cases browse primarily from their smartphones and expect instant model selection, clear product photography, and a frictionless path to checkout.",
+          "Ershkoff needed a dedicated online shop at ershkoff.ru tailored to iPhone case collections without heavy marketplace clutter.",
+        ],
+        solutionTitle: "Storefront Architecture",
+        solution: [
+          "Built a fast, mobile-first e-commerce storefront focused on visual clarity: structured catalog by iPhone model and case series, detailed product views, and a responsive cart and order flow.",
+          "Configured production hosting and domain setup at ershkoff.ru so customers can browse and order seamlessly on any device.",
+        ],
+        pipelineTitle: "Shopping Flow",
+        pipeline: [
+          {
+            title: "Model & Collection Filtering",
+            desc: "Quickly narrow down cases by iPhone generation, material, and colorway.",
+          },
+          {
+            title: "Product Showcase",
+            desc: "Clean product cards highlighting camera protection, finish, and pricing.",
+          },
+          {
+            title: "Cart & Order Checkout",
+            desc: "Streamlined cart management and fast order submission on mobile.",
+          },
+          {
+            title: "Live Storefront Deployment",
+            desc: "Hosted and configured in production at ershkoff.ru.",
+          },
+        ],
+        challengesTitle: "Product & UX Focus",
+        challenges: [
+          {
+            problem: "Helping buyers find their exact iPhone model quickly",
+            fix: "Structured catalog navigation around device compatibility and visual swatches.",
+          },
+          {
+            problem: "Keeping checkout fast on mobile traffic",
+            fix: "Minimized form steps and kept product-to-cart actions immediately accessible.",
+          },
+        ],
+        deliverablesTitle: "Delivered Outcomes",
+        deliverables: [
+          "Live e-commerce storefront at ershkoff.ru",
+          "Mobile-optimized catalog and cart experience",
+          "End-to-end production setup and deployment",
+        ],
+        ctaLabel: "Visit ershkoff.ru",
+      },
+      ru: {
+        category: "E-Commerce · Аксессуары для iPhone",
+        tagline:
+          "Интернет-магазин чехлов для iPhone на домене ershkoff.ru с удобным каталогом по моделям, карточками товаров и быстрым мобильным заказом.",
+        facts: [
+          { label: "Сайт", value: "ershkoff.ru" },
+          { label: "Ниша", value: "Чехлы для iPhone" },
+          { label: "Фокус", value: "Мобильный UX" },
+          { label: "Статус", value: "В продакшене" },
+        ],
+        overviewTitle: "Проблема и контекст",
+        overview: [
+          "Покупатели чехлов почти всегда заходят со смартфона и ждут понятного выбора под свою модель iPhone, качественной подачи товара и быстрого оформления заказа без лишних шагов.",
+          "Для бренда Ershkoff требовался собственный интернет-магазин на домене ershkoff.ru с акцентом на визуальную подачу и удобство покупки.",
+        ],
+        solutionTitle: "Реализация магазина",
+        solution: [
+          "Создана лёгкая и быстрая витрина: структурированный каталог по моделям iPhone и сериям чехлов, детальные карточки товаров, корзина и понятный сценарий оформления заказа.",
+          "Выполнена настройка продакшена и домена ershkoff.ru с адаптацией под мобильные экраны и десктоп.",
+        ],
+        pipelineTitle: "Сценарий покупки",
+        pipeline: [
+          {
+            title: "Выбор модели iPhone",
+            desc: "Быстрая фильтрация и подбор чехлов под конкретное поколение устройства.",
+          },
+          {
+            title: "Витрина и карточки",
+            desc: "Акцент на цвета, материалы, защиту камеры и стоимость.",
+          },
+          {
+            title: "Корзина и заказ",
+            desc: "Удобное добавление позиций и быстрое оформление с телефона.",
+          },
+          {
+            title: "Запуск на ershkoff.ru",
+            desc: "Настройка хостинга, домена и публикация магазина в продакшен.",
+          },
+        ],
+        challengesTitle: "Продуктовые решения",
+        challenges: [
+          {
+            problem: "Быстрый поиск чехла под нужную модель iPhone",
+            fix: "Построили навигацию вокруг совместимости моделей и наглядных карточек.",
+          },
+          {
+            problem: "Высокая доля мобильного трафика",
+            fix: "Упростили путь от карточки товара до оформления заказа в пару касаний.",
+          },
+        ],
+        deliverablesTitle: "Результаты",
+        deliverables: [
+          "Работающий интернет-магазин на ershkoff.ru",
+          "Адаптивный каталог и корзина для смартфонов",
+          "Полный запуск и сопровождение в продакшене",
+        ],
+        ctaLabel: "Открыть ershkoff.ru",
+      },
+      ky: {
+        category: "E-Commerce · iPhone аксессуарлары",
+        tagline:
+          "ershkoff.ru дарегиндеги iPhone каптарын сатуучу онлайн-дүкөн: модель боюнча тандоо, товар карточкалары жана тез буйрутма берүү.",
+        facts: [
+          { label: "Сайт", value: "ershkoff.ru" },
+          { label: "Багыт", value: "iPhone каптары" },
+          { label: "Фокус", value: "Мобилдик соода" },
+          { label: "Абалы", value: "Иштеп жатат" },
+        ],
+        overviewTitle: "Маселе жана контекст",
+        overview: [
+          "Кардарлар телефон каптарын көбүнчө смартфондон издеп, өз моделине туура келгенин тез таап, оңой буйрутма бергиси келет.",
+          "Ershkoff үчүн ershkoff.ru дарегинде заманбап жана ыңгайлуу онлайн-дүкөн түзүү керек болду.",
+        ],
+        solutionTitle: "Ишке ашыруу",
+        solution: [
+          "iPhone моделдери боюнча иреттелген каталог, так товар карточкалары, себет жана тез буйрутма берүү процесси иштелип чыкты.",
+          "Сайт ershkoff.ru доменине жайгаштырылып, мобилдик түзмөктөргө толук ылайыкташтырылды.",
+        ],
+        pipelineTitle: "Сатып алуу жолу",
+        pipeline: [
+          {
+            title: "Модель боюнча тандоо",
+            desc: "Керектүү iPhone моделине ылайык каптарды тез табуу.",
+          },
+          {
+            title: "Товар витринасы",
+            desc: "Түсү, материалы жана баасы даана көрсөтүлгөн карточкалар.",
+          },
+          {
+            title: "Себет жана буйрутма",
+            desc: "Телефондон бир нече кадамда буйрутма калтыруу.",
+          },
+          {
+            title: "ershkoff.ru ишке киргизүү",
+            desc: "Доменди туташтыруу жана продакшнга чыгаруу.",
+          },
+        ],
+        challengesTitle: "Негизги чечимдер",
+        challenges: [
+          {
+            problem: "Өз моделине туура капты тез табуу",
+            fix: "Каталог түзмөк моделдери боюнча так бөлүндү.",
+          },
+          {
+            problem: "Мобилдик колдонуучулар үчүн ылдамдык",
+            fix: "Себетке кошуу жана буйрутма берүү жөнөкөйлөтүлдү.",
+          },
+        ],
+        deliverablesTitle: "Жыйынтыктар",
+        deliverables: [
+          "ershkoff.ru дарегиндеги иштеп жаткан онлайн-дүкөн",
+          "Мобилдик адаптацияланган каталог жана себет",
+          "Толук орнотуу жана ишке киргизүү",
+        ],
+        ctaLabel: "ershkoff.ru сайтын ачуу",
       },
     },
   },

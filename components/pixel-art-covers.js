@@ -68,6 +68,22 @@ class PixelArtCovers {
       accent: [251, 146, 60],
       bright: [243, 242, 235],
     },
+    airflow: {
+      label: "06 / AIRFLOW",
+      bg: "#06090e",
+      grid: "rgba(56, 189, 248, 0.055)",
+      primary: [186, 230, 253],
+      accent: [56, 189, 248],
+      bright: [243, 242, 235],
+    },
+    ershkoff: {
+      label: "07 / ERSHKOFF",
+      bg: "#0a0709",
+      grid: "rgba(251, 113, 133, 0.05)",
+      primary: [203, 213, 225],
+      accent: [251, 113, 133],
+      bright: [243, 242, 235],
+    },
   };
 
   constructor(ids) {
@@ -217,6 +233,8 @@ class PixelArtCovers {
     else if (id === "cosmic") this.drawCosmic(ctx, theme, t);
     else if (id === "consult") this.drawConsult(ctx, theme, t);
     else if (id === "cargo") this.drawCargo(ctx, theme, t);
+    else if (id === "airflow") this.drawAirflow(ctx, theme, t);
+    else if (id === "ershkoff") this.drawErshkoff(ctx, theme, t);
 
     // Subtle vignette & corner pixel reticles
     this.plot(ctx, 2, 2, theme.primary, 0.45);
@@ -440,6 +458,110 @@ class PixelArtCovers {
     const beacon = 0.6 + 0.4 * Math.sin(t * 4);
     this.plot(ctx, 8, 17, theme.bright, beacon);
     this.plot(ctx, 56, 17, theme.accent, beacon);
+  }
+
+  drawAirflow(ctx, theme, t) {
+    // Pixelated iPhone (left) beaming AirPlay waves to Windows PC monitor (right)
+    // iPhone silhouette
+    for (let y = 9; y <= 26; y++) {
+      for (let x = 10; x <= 18; x++) {
+        const border = x === 10 || x === 18 || y === 9 || y === 26;
+        if (border) {
+          this.plot(ctx, x, y, theme.primary, 0.85);
+        } else if ((x + y + Math.floor(t * 4)) % 5 === 0) {
+          this.plot(ctx, x, y, theme.accent, 0.35);
+        }
+      }
+    }
+    this.plot(ctx, 14, 11, theme.bright, 0.7); // Dynamic Island dot
+
+    // Windows PC monitor silhouette
+    for (let y = 8; y <= 23; y++) {
+      for (let x = 35; x <= 54; x++) {
+        const border = x === 35 || x === 54 || y === 8 || y === 23;
+        if (border) {
+          this.plot(ctx, x, y, theme.primary, 0.85);
+        } else if (x > 36 && x < 53 && y > 9 && y < 22) {
+          // Mirrored screen pulse inside PC
+          const wave = Math.sin(x * 0.4 - t * 4 + y * 0.25);
+          if (wave > 0.25) {
+            this.plot(ctx, x, y, wave > 0.7 ? theme.bright : theme.accent, 0.55);
+          }
+        }
+      }
+    }
+    // Monitor stand
+    for (let y = 24; y <= 26; y++) {
+      this.plot(ctx, 44, y, theme.primary, 0.6);
+      this.plot(ctx, 45, y, theme.primary, 0.6);
+    }
+    for (let x = 41; x <= 48; x++) {
+      this.plot(ctx, x, 27, theme.primary, 0.7);
+    }
+
+    // AirPlay wireless beam particles flying from iPhone to PC
+    const beamPos = (t * 14) % 16;
+    for (let i = 0; i < 15; i++) {
+      const x = 20 + i;
+      const y = 17 + Math.round(Math.sin(i * 0.5 - t * 5) * 1.5);
+      const d = Math.abs(i - beamPos);
+      if (d < 3.5) {
+        this.plot(ctx, x, y, d < 1.2 ? theme.bright : theme.accent, 1 - d / 3.5);
+      } else if (i % 3 === 0) {
+        this.plot(ctx, x, 17, theme.primary, 0.2);
+      }
+    }
+  }
+
+  drawErshkoff(ctx, theme, t) {
+    // Pixelated iPhone case silhouette with camera module and pulsing MagSafe ring
+    const left = 25;
+    const right = 39;
+    const top = 5;
+    const bottom = 30;
+
+    for (let y = top; y <= bottom; y++) {
+      for (let x = left; x <= right; x++) {
+        const isCorner =
+          (x === left || x === right) && (y === top || y === bottom);
+        if (isCorner) continue;
+        const border = x === left || x === right || y === top || y === bottom;
+        if (border) {
+          this.plot(ctx, x, y, theme.bright, 0.9);
+        } else {
+          // Camera bump cutout (top-left of case)
+          const inCam = x >= left + 2 && x <= left + 6 && y >= top + 2 && y <= top + 6;
+          if (inCam) {
+            const camBorder =
+              x === left + 2 || x === left + 6 || y === top + 2 || y === top + 6;
+            if (camBorder) this.plot(ctx, x, y, theme.accent, 0.75);
+          } else {
+            // Subtle textured case back
+            const shimmer = Math.sin(x * 0.4 + y * 0.3 - t * 2.5);
+            if (shimmer > 0.65) {
+              this.plot(ctx, x, y, theme.primary, 0.22);
+            }
+          }
+        }
+      }
+    }
+
+    // Pulsing MagSafe ring in center of case
+    const cx = 32;
+    const cy = 19;
+    const pulse = 3.8 + 0.35 * Math.sin(t * 3);
+    for (let y = 13; y <= 25; y++) {
+      for (let x = 27; x <= 37; x++) {
+        const r = Math.hypot(x - cx, y - cy);
+        if (Math.abs(r - pulse) < 0.75) {
+          const glow = 0.65 + 0.35 * Math.sin(Math.atan2(y - cy, x - cx) * 2 + t * 3);
+          this.plot(ctx, x, y, glow > 0.8 ? theme.bright : theme.accent, glow);
+        }
+      }
+    }
+    // Alignment bar below ring
+    this.plot(ctx, cx, cy + 5, theme.accent, 0.85);
+    this.plot(ctx, cx, cy + 6, theme.bright, 0.75);
   }
 
   static animateToDialog(id, sourceRect, onReady) {

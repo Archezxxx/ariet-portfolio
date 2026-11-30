@@ -172,6 +172,13 @@ function ProjectPage() {
   const [paused, setPaused] = useState(false);
   const [violations, setViolations] = useState(0);
   const [camAlert, setCamAlert] = useState(false);
+  const [videoLang, setVideoLang] = useState<"en" | "ru">(
+    lang === "ru" ? "ru" : "en",
+  );
+
+  useEffect(() => {
+    setVideoLang(lang === "ru" ? "ru" : "en");
+  }, [lang]);
 
   const project = PROJECTS[projectId];
   const copy = project.locales[lang];
@@ -268,7 +275,9 @@ function ProjectPage() {
         <section className="project-hero-grid">
           <div className="project-hero-copy">
             <p className="project-eyebrow">
-              <span>{project.number} / 05</span>
+              <span>
+                {project.number} / {String(PROJECT_ORDER.length).padStart(2, "0")}
+              </span>
               <span>·</span>
               <span>{copy.category}</span>
             </p>
@@ -312,6 +321,50 @@ function ProjectPage() {
             <PixelStage projectId={projectId} paused={paused} />
           </div>
         </section>
+
+        {projectId === "airflow" && (
+          <section className="project-video-section">
+            <div className="project-video-header">
+              <h2>
+                {lang === "ru"
+                  ? "Видеопрезентация AirFlow"
+                  : lang === "ky"
+                    ? "AirFlow видеопрезентациясы"
+                    : "AirFlow Video Presentation"}
+              </h2>
+              <div className="project-lang-pills" role="group" aria-label="Video language">
+                <button
+                  type="button"
+                  className={`quiet-button ${videoLang === "en" ? "is-active" : ""}`}
+                  onClick={() => setVideoLang("en")}
+                  aria-pressed={videoLang === "en"}
+                >
+                  English
+                </button>
+                <button
+                  type="button"
+                  className={`quiet-button ${videoLang === "ru" ? "is-active" : ""}`}
+                  onClick={() => setVideoLang("ru")}
+                  aria-pressed={videoLang === "ru"}
+                >
+                  Русский
+                </button>
+              </div>
+            </div>
+            <video
+              key={videoLang}
+              className="project-video-player"
+              controls
+              playsInline
+              preload="metadata"
+              src={
+                videoLang === "ru"
+                  ? "assets/videos/airflow-ru.mp4"
+                  : "assets/videos/airflow-en.mp4"
+              }
+            />
+          </section>
+        )}
 
         <section className="project-narrative-grid">
           <article className="project-narrative-block">
