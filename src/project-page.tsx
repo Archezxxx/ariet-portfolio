@@ -165,6 +165,60 @@ function PixelStage({
   );
 }
 
+function CdxPresentation({ lang }: { lang: Lang }) {
+  const player = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    const video = player.current;
+    if (!video) return;
+    for (const track of Array.from(video.textTracks)) {
+      track.mode = track.language === lang && lang !== "ru" ? "showing" : "disabled";
+    }
+  }, [lang]);
+
+  return (
+    <>
+      <video
+        id="presentation"
+        ref={player}
+        aria-label={presentationLabel[lang]}
+        className="project-video-player"
+        controls={started}
+        onPlay={() => setStarted(true)}
+        playsInline
+        preload="none"
+        poster="assets/videos/cdx.jpg"
+        src="assets/videos/cdx.mp4"
+      >
+        <track kind="captions" src="assets/videos/cdx.ru.vtt" srcLang="ru" label="Русский" />
+        <track kind="subtitles" src="assets/videos/cdx.en.vtt" srcLang="en" label="English" />
+        <track kind="subtitles" src="assets/videos/cdx.ky.vtt" srcLang="ky" label="Кыргызча" />
+      </video>
+      {!started && (
+        <button
+          type="button"
+          className="cdx-play"
+          aria-controls="presentation"
+          aria-label={presentationLabel[lang]}
+          onClick={() => {
+            void player.current?.play().then(() => player.current?.focus({ preventScroll: true }));
+          }}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 3 21 12 7 21Z" fill="currentColor" />
+          </svg>
+        </button>
+      )}
+    </>
+  );
+}
+
+const presentationLabel = {
+  en: "Watch CDX · 37 sec",
+  ru: "Смотреть CDX · 37 сек",
+  ky: "CDX көрүү · 37 сек",
+};
+
 function ProjectPage() {
   const [projectId, setProjectId] = useState<ProjectId>(readInitialProject);
   const [lang, setLang] = useState<Lang>(readLang);
@@ -304,21 +358,41 @@ function ProjectPage() {
                   {copy.ctaLabel}
                 </a>
               )}
-              <button
-                type="button"
-                className="quiet-button"
-                onClick={() => setPaused((p) => !p)}
-              >
-                {paused ? ui.playAnim : ui.pauseAnim}
-              </button>
+              {projectId === "cdx" ? (
+                <button
+                  type="button"
+                  className="quiet-button"
+                  onClick={() => {
+                    const video = document.querySelector<HTMLVideoElement>("#presentation");
+                    if (!video) return;
+                    video.scrollIntoView({ block: "center" });
+                    video.focus({ preventScroll: true });
+                    void video.play().catch(() => video.focus());
+                  }}
+                >
+                  ▶ {presentationLabel[lang]}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="quiet-button"
+                  onClick={() => setPaused((p) => !p)}
+                >
+                  {paused ? ui.playAnim : ui.pauseAnim}
+                </button>
+              )}
             </div>
           </div>
 
           <div
-            className="project-hero-stage"
+            className={projectId === "cdx" ? "project-hero-stage cdx-stage" : "project-hero-stage"}
             style={{ "--project-accent": project.accent } as React.CSSProperties}
           >
-            <PixelStage projectId={projectId} paused={paused} />
+            {projectId === "cdx" ? (
+              <CdxPresentation lang={lang} />
+            ) : (
+              <PixelStage projectId={projectId} paused={paused} />
+            )}
           </div>
         </section>
 

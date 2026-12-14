@@ -3884,6 +3884,31 @@ svg:not([width]) {
   aspect-ratio: 16 / 9;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
+.cdx-stage {
+  position: relative;
+}
+.cdx-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.cdx-play svg {
+  width: clamp(42px, 5vw, 64px);
+  height: auto;
+  padding: 2.4%;
+  color: #071b18;
+  background: #80ffcf;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #80ffcf28, 0 4px 24px #0006;
+}
+.cdx-play:hover svg, .cdx-play:focus-visible svg {
+  background: #fff;
+}
 .project-hero-canvas {
   width: 100%;
   height: 100%;
@@ -4040,6 +4065,11 @@ svg:not([width]) {
   .project-narrative-grid,
   .project-switcher {
     grid-template-columns: 1fr;
+  }
+  .cdx-stage {
+    order: -1;
+    width: 100%;
+    min-width: 0;
   }
   .project-switch-card.is-next {
     text-align: left;

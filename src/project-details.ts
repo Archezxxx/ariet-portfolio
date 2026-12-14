@@ -5,7 +5,8 @@ export type ProjectId =
   | "consult"
   | "cargo"
   | "airflow"
-  | "ershkoff";
+  | "ershkoff"
+  | "cdx";
 export type Lang = "en" | "ru" | "ky";
 
 export interface ProjectStep {
@@ -54,6 +55,7 @@ export const PROJECT_ORDER: ProjectId[] = [
   "cargo",
   "airflow",
   "ershkoff",
+  "cdx",
 ];
 
 export const PROJECTS: Record<ProjectId, ProjectDefinition> = {
@@ -1411,6 +1413,98 @@ export const PROJECTS: Record<ProjectId, ProjectDefinition> = {
           "Толук орнотуу жана ишке киргизүү",
         ],
         ctaLabel: "ershkoff.ru сайтын ачуу",
+      },
+    },
+  },
+  cdx: {
+    id: "cdx",
+    number: "08",
+    title: "CDX",
+    accent: "#80ffcf",
+    stack: ["Rust", "Win32", "Codex App Server", "Inno Setup"],
+    ctaHref: "https://github.com/Archezxxx/CDX",
+    ctaExternal: true,
+    locales: {
+      en: {
+        category: "Windows utility",
+        tagline: "See remaining Codex usage, check reset times and switch accounts from a desktop widget.",
+        facts: [
+          { label: "Platform", value: "Windows 10 / 11 · x64" },
+          { label: "License", value: "Open source" },
+        ],
+        overviewTitle: "Which account is ready?",
+        overview: ["A profile can have plenty of usage left for the next five hours and very little left for the week. Both limits matter when choosing an account."],
+        solutionTitle: "Two limits in one view",
+        solution: ["CDX shows each account’s remaining allowance and reset time side by side. The widget keeps those numbers visible while you work."],
+        pipelineTitle: "Switching profiles",
+        pipeline: [
+          { title: "Connect", desc: "Import the active Codex profile or sign in through your browser." },
+          { title: "Set an alert", desc: "Get a notification when the active account drops below 5%, 10% or 20%." },
+          { title: "Review the suggestion", desc: "CDX compares the lower remaining percentage for each profile and suggests the highest one." },
+          { title: "Confirm", desc: "Save your work and confirm the switch. CDX reopens Codex with the selected profile." },
+        ],
+        challengesTitle: "Desktop widget",
+        challenges: [
+          { problem: "Keep it unobtrusive", fix: "Choose a theme, adjust transparency and hide the hardware readings you don’t need." },
+          { problem: "Memory use", fix: "In a 19-minute test with the window and widget open, CDX 0.3.0 averaged 5.34 MiB of private memory and 23.30 MiB including shared pages." },
+        ],
+        deliverablesTitle: "On GitHub",
+        deliverables: ["Windows installer and portable executable", "Source code and build instructions", "Memory report with 1,168 samples"],
+        ctaLabel: "View on GitHub",
+      },
+      ru: {
+        category: "Утилита для Windows",
+        tagline: "CDX показывает остаток лимитов Codex и время до сброса. Сменить аккаунт можно прямо из виджета.",
+        facts: [
+          { label: "Платформа", value: "Windows 10 / 11 · x64" },
+          { label: "Код", value: "Открытый" },
+        ],
+        overviewTitle: "Какой аккаунт выбрать?",
+        overview: ["У профиля может оставаться 90% лимита на пять часов и всего 2% на неделю. Чтобы понять, на каком аккаунте продолжить работу, нужно видеть оба значения."],
+        solutionTitle: "Все лимиты в одном окне",
+        solution: ["Для каждого профиля CDX показывает оба остатка и время до сброса. В виджете эти данные видны поверх других окон."],
+        pipelineTitle: "Как сменить профиль",
+        pipeline: [
+          { title: "Подключите аккаунты", desc: "Добавьте текущий профиль из Codex или войдите через браузер." },
+          { title: "Задайте порог", desc: "CDX предупредит, когда на активном аккаунте останется меньше 5%, 10% или 20% лимита." },
+          { title: "Сравните остатки", desc: "При быстром переключении CDX берёт меньший остаток каждого профиля и предлагает аккаунт с наибольшим значением." },
+          { title: "Подтвердите выбор", desc: "Сохраните работу и подтвердите переход. CDX перезапустит Codex с выбранным профилем." },
+        ],
+        challengesTitle: "Виджет на рабочем столе",
+        challenges: [
+          { problem: "Внешний вид", fix: "Выберите тему, настройте прозрачность и скройте ненужные показатели компьютера." },
+          { problem: "Расход памяти", fix: "За 19 минут теста с открытым окном и виджетом CDX 0.3.0 занимал в среднем 5,34 МиБ собственной ОЗУ и 23,30 МиБ с учётом общих страниц." },
+        ],
+        deliverablesTitle: "Что есть на GitHub",
+        deliverables: ["Установщик и портативная версия для Windows", "Исходный код и инструкция по сборке", "Отчёт о расходе памяти по 1 168 замерам"],
+        ctaLabel: "Открыть на GitHub",
+      },
+      ky: {
+        category: "Windows үчүн колдонмо",
+        tagline: "CDX ар бир Codex аккаунтунун калган лимитин жана жаңылануу убактысын көрсөтөт. Аккаунтту виджеттен эле которсоңуз болот.",
+        facts: [
+          { label: "Платформа", value: "Windows 10 / 11 · x64" },
+          { label: "Код", value: "Ачык" },
+        ],
+        overviewTitle: "Кайсы аккаунтту тандоо керек?",
+        overview: ["Беш сааттык лимиттин 90% калса да, жумалык лимиттин 2% гана калышы мүмкүн. Аккаунтту тандоодо экөөнү тең эске алуу маанилүү."],
+        solutionTitle: "Бардык лимиттер бир терезеде",
+        solution: ["CDX ар бир профилдин эки лимитин жана алардын жаңылануу убактысын көрсөтөт. Иштеп жатканда бул маалыматты виджеттен көрө аласыз."],
+        pipelineTitle: "Профилди кантип которсо болот",
+        pipeline: [
+          { title: "Аккаунттарды кошуңуз", desc: "Codex'теги учурдагы профилди кошуңуз же браузер аркылуу кириңиз." },
+          { title: "Чекти тандаңыз", desc: "Лимиттин 5%, 10% же 20% азы калганда CDX эскертет." },
+          { title: "Сунушту караңыз", desc: "CDX ар бир профилдеги эки калдыктын кичинесин алып, алардын эң чоңун сунуштайт." },
+          { title: "Тандоону ырастаңыз", desc: "Ишиңизди сактап, тандоону ырастаңыз. CDX тандалган профиль менен Codex'ти кайра ачат." },
+        ],
+        challengesTitle: "Иш тактадагы виджет",
+        challenges: [
+          { problem: "Көрүнүшү", fix: "Теманы тандап, тунуктугун өзгөртүңүз жана керексиз көрсөткүчтөрдү жашырыңыз." },
+          { problem: "Эс тутуму", fix: "Терезе жана виджет ачык турган 19 мүнөттүк сыноодо CDX 0.3.0 орточо 5,34 МиБ, жалпы барактарды кошкондо 23,30 МиБ эс тутумун колдонду." },
+        ],
+        deliverablesTitle: "GitHub материалдары",
+        deliverables: ["Windows үчүн орноткуч жана орнотуусуз иштеген версия", "Баштапкы код жана чогултуу нускамасы", "Эс тутуму боюнча 1 168 өлчөөнүн жыйынтыгы"],
+        ctaLabel: "GitHub'да ачуу",
       },
     },
   },

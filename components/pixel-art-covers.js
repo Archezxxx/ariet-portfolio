@@ -76,6 +76,14 @@ class PixelArtCovers {
       accent: [56, 189, 248],
       bright: [243, 242, 235],
     },
+    cdx: {
+      label: "08 / CDX",
+      bg: "#061315",
+      grid: "rgba(128, 255, 207, 0.055)",
+      primary: [81, 182, 161],
+      accent: [128, 255, 207],
+      bright: [240, 255, 249],
+    },
     ershkoff: {
       label: "07 / ERSHKOFF",
       bg: "#0a0709",
@@ -235,6 +243,7 @@ class PixelArtCovers {
     else if (id === "cargo") this.drawCargo(ctx, theme, t);
     else if (id === "airflow") this.drawAirflow(ctx, theme, t);
     else if (id === "ershkoff") this.drawErshkoff(ctx, theme, t);
+    else if (id === "cdx") this.drawCdx(ctx, theme, t);
 
     // Subtle vignette & corner pixel reticles
     this.plot(ctx, 2, 2, theme.primary, 0.45);
@@ -458,6 +467,36 @@ class PixelArtCovers {
     const beacon = 0.6 + 0.4 * Math.sin(t * 4);
     this.plot(ctx, 8, 17, theme.bright, beacon);
     this.plot(ctx, 56, 17, theme.accent, beacon);
+  }
+
+  drawCdx(ctx, theme, t) {
+    const mark = [
+      "0111110 1111100 1100011",
+      "1100000 1100110 0110110",
+      "1100000 1100011 0011100",
+      "1100000 1100011 0001000",
+      "1100000 1100011 0011100",
+      "1100000 1100110 0110110",
+      "0111110 1111100 1100011",
+    ];
+    const cy = 16 + Math.sin(t) * 0.65;
+    for (let i = 0; i < 140; i++) {
+      const a = i * Math.PI / 70;
+      const x = Math.cos(a) * 24;
+      const y = Math.sin(a) * 11 - x * 0.26;
+      if (Math.abs(y) < 5.7) continue;
+      const light = Math.pow(Math.abs(Math.cos(a - t * 0.9)), 12);
+      this.plot(ctx, 31 + x, cy + y, theme.accent, 0.32 + 0.68 * light);
+      if (light > 0.82) this.plot(ctx, 31 + x, cy + y + 1, theme.bright, light);
+    }
+    mark.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] !== "1") continue;
+        const shimmer = Math.abs(x - ((t * 10) % 34 - 5)) < 2;
+        this.plot(ctx, 14 + x * 1.5 - (y - 3) * 0.52, cy + (y - 3) * 1.5,
+          shimmer ? theme.accent : theme.bright, 1, 1.55);
+      }
+    });
   }
 
   drawAirflow(ctx, theme, t) {

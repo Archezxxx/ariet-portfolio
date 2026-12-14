@@ -34,6 +34,7 @@ const additions = {
     cargo_short: "Логистика из Китая в Кыргызстан",
     airflow_short: "Экран iPhone и презентации на Windows",
     ershkoff_short: "Интернет-магазин чехлов для iPhone",
+    cdx_short: "Аккаунты и лимиты Codex в Windows",
     cargo_cover: "От идеи до доставки",
     lab_title: "От бланка<br> к результату.",
     lab_intro:
@@ -155,6 +156,7 @@ const additions = {
     cargo_short: "China–Kyrgyzstan logistics",
     airflow_short: "iPhone screen mirroring & slides on Windows",
     ershkoff_short: "Online shop for iPhone cases",
+    cdx_short: "Codex accounts and usage limits on Windows",
     cargo_cover: "From an idea to delivery",
     lab_title: "From paper<br> to results.",
     lab_intro:
@@ -276,6 +278,7 @@ const additions = {
     cargo_short: "Кытайдан Кыргызстанга логистика",
     airflow_short: "Windows үчүн iPhone экраны жана презентация",
     ershkoff_short: "iPhone каптарынын онлайн-дүкөнү",
+    cdx_short: "Windows үчүн Codex аккаунттары жана лимиттери",
     cargo_cover: "Идеядан жеткирүүгө чейин",
     lab_title: "Кагаздан<br> жыйынтыкка.",
     lab_intro:
